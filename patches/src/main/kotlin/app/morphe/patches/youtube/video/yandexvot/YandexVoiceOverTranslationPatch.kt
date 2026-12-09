@@ -72,23 +72,21 @@ private const val EXTENSION_ORIGINAL_VOLUME_CLASS =
     "Lapp/morphe/extension/youtube/patches/yandexvot/YandexVotOriginalVolumePatch;"
 
 /**
- * Key of the built-in voice over translation preference of Morphe Patches.
- * This add-on is shown right next to it.
+ * Preference screen key of this add-on on the Morphe root Integrations group.
  */
-private const val VOICE_OVER_TRANSLATION_SCREEN_KEY = "morphe_vot_screen"
+private const val YANDEX_SCREEN_KEY = "morphe_yandex_vot_screen"
 
 /**
- * Key of the preference of this add-on. Morphe settings screens sort their preferences by key,
- * so the key has to sort right after the built-in one to stay next to it.
+ * Place the add-on after the last built-in Integrations screen when it is present.
  */
-private const val YANDEX_SCREEN_KEY = "${VOICE_OVER_TRANSLATION_SCREEN_KEY}_yandex"
+private const val INTEGRATIONS_AFTER_KEY = "morphe_return_youtube_dislike_screen"
 
 /**
- * Category the preference is added to if the built-in voice over translation patch is not applied.
- * Morphe 2.5.0+ puts VoT under Playback → Video → Audio (`morphe_video_audio_category`).
- * The former flat key `morphe_settings_screen_12_video` is remapped by the host via legacyScreenKeys.
+ * Fallback: Integrations group on the Morphe root (SponsorBlock / DeArrow / RYD).
+ * Morphe 2.5.0+ groups third-party style features here, which is easier to find than
+ * Playback → Video → Audio where the built-in TTS VoT lives.
  */
-private const val VIDEO_AUDIO_CATEGORY_KEY = "morphe_video_audio_category"
+private const val INTEGRATIONS_GROUP_KEY = "morphe_settings_group_integrations"
 
 /**
  * No app targets are declared, since the supported versions are whatever
@@ -224,8 +222,8 @@ private val yandexVoiceOverTranslationResourcePatch = resourcePatch {
                     )
                 )
             ),
-            afterKey = VOICE_OVER_TRANSLATION_SCREEN_KEY,
-            screenKey = VIDEO_AUDIO_CATEGORY_KEY,
+            afterKey = INTEGRATIONS_AFTER_KEY,
+            screenKey = INTEGRATIONS_GROUP_KEY,
         )
     }
 }

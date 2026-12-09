@@ -30,9 +30,8 @@ Everything that would get baked into the patched YouTube APK uses a distinct nam
 - Settings constants: `YANDEX_VOT_ENABLED`, `YANDEX_VOT_SOURCE_LANGUAGE`, ...
 - SharedPreferences keys: `morphe_yandex_vot_*` (was `morphe_vot_*`)
 - Drawables: `morphe_yt_yandex_vot(_activated).xml`
-- Settings sit directly next to the built in `Voice over translation` entry under
-  `Morphe → Playback → Video` (Audio category), under the key `morphe_vot_screen_yandex`,
-  and are titled the same with `(Yandex)` appended.
+- Settings sit on the Morphe root under **Integrations**, next to SponsorBlock / DeArrow / RYD,
+  under the key `morphe_yandex_vot_screen`, titled `Voice over translation (Yandex)`.
 
 ## How the add-on attaches to the base bundle
 
@@ -46,10 +45,11 @@ any patch of morphe-patches. Everything goes through the patched app instead, us
   video id and video time.
 - The player button uses `PlayerOverlayButton.addButton()`, and in the old player layout one of the
   legacy button slots the base bundle reserves for add-ons.
-- Preferences are declared in `morphe_addon_prefs.xml` with `after="morphe_vot_screen"` (and
-  fallback `key="morphe_video_audio_category"` for Morphe 2.5.0+ grouped settings), so the
-  settings patch places them right next to the built in voice over translation entry. Strings,
-  arrays and drawables are written into the app resources by this bundle itself.
+- Preferences are declared in `morphe_addon_prefs.xml` with
+  `after="morphe_return_youtube_dislike_screen"` and fallback
+  `key="morphe_settings_group_integrations"`, so the settings patch places them in the
+  Integrations group on the Morphe root. Strings, arrays and drawables are written into the
+  app resources by this bundle itself.
 
 Only the `AudioTrack.setVolume` hook that ducks the original audio is patched directly, using a
 fingerprint of this bundle.
