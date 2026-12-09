@@ -1,3 +1,9 @@
+## [1.1.8](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.7...v1.1.8) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* Move Yandex VoT settings to Morphe Integrations root ([5ff7873](https://github.com/DygDyg/morphe-patches-yavot/commit/5ff7873f766447646ca6253573d87dcf65e3fc0e))
+
 ## [1.1.7](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.6...v1.1.7) (2026-12-09)
 
 ### 🐛 Bug Fixes
