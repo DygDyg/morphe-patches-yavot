@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Bold variant of the stylized Yandex Translate mark for Morphe settings.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Latin A (heavier stems) -->
+    <path
+        android:fillColor="?android:attr/textColorPrimary"
+        android:pathData="M1.85,18.2 L5.2,7.9 L7.35,7.9 L10.7,18.2 H8.75 L7.95,15.65 H4.6 L3.8,18.2 Z M5.15,14 L7.4,14 L6.275,10.45 Z" />
+
+    <!-- Cyrillic Ya (heavier stems) -->
+    <path
+        android:fillColor="?android:attr/textColorPrimary"
+        android:pathData="M13.55,7.9 h3.65 c2.05,0 3.35,1.15 3.35,2.85 0,1.3 -0.75,2.25 -2,2.6 L22.05,18.2 h-2.15 l-3.35,-4.35 h-1.15 V18.2 h-2.05 Z M15.6,9.7 V12.75 h1.7 c0.95,0 1.5,-0.45 1.5,-1.4 0,-0.95 -0.55,-1.4 -1.5,-1.4 Z" />
+
+    <!-- Top swap arrow -->
+    <path
+        android:fillColor="?android:attr/textColorPrimary"
+        android:pathData="M8.85,3.85 h5.35 l-0.05,-1.55 2.55,2.35 -2.55,2.35 0.05,-1.55 H8.85 Z" />
+
+    <!-- Bottom swap arrow -->
+    <path
+        android:fillColor="?android:attr/textColorPrimary"
+        android:pathData="M15.15,21.15 H9.8 l0.05,1.55 -2.55,-2.35 2.55,-2.35 -0.05,1.55 H15.15 Z" />
+</vector>

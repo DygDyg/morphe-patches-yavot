@@ -173,6 +173,12 @@ private val yandexVoiceOverTranslationResourcePatch = resourcePatch {
             ResourceGroup(resourceDirectoryName = "drawable",
                 "morphe_yt_yandex_vot.xml", "morphe_yt_yandex_vot_bold.xml"))
 
+        // Root Integrations entry: same layout/icon treatment as SponsorBlock / DeArrow / RYD.
+        copyResources("settingsicons",
+            ResourceGroup(resourceDirectoryName = "drawable",
+                "morphe_settings_screen_yandex_vot.xml",
+                "morphe_settings_screen_yandex_vot_bold.xml"))
+
         addBundledResources()
 
         addAddOnPreferences(
@@ -180,6 +186,8 @@ private val yandexVoiceOverTranslationResourcePatch = resourcePatch {
                 key = YANDEX_SCREEN_KEY,
                 titleKey = "morphe_yandex_vot_screen_title",
                 sorting = Sorting.UNSORTED,
+                icon = "@drawable/morphe_settings_screen_yandex_vot",
+                layout = "@layout/preference_with_icon",
                 preferences = listOf(
                     noTitlePreferenceCategory(
                         key = "morphe_yandex_vot_general_category",

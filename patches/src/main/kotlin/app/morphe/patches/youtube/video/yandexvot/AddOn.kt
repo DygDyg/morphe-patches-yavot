@@ -299,12 +299,27 @@ internal fun preferenceScreen(
     titleKey: String = "${key}_title",
     summaryKey: String? = null,
     sorting: Sorting = Sorting.BY_TITLE,
+    /**
+     * Root Integrations-style entries need the same layout/icon as built-in screens,
+     * otherwise the title uses the default preference typeface and sits without a leading icon.
+     * Add-on prefs are merged into every preference file variant with the same nodes, so only
+     * one icon can be declared (Morphe itself swaps icon/iconBold per file at build time).
+     */
+    icon: String? = null,
+    layout: String? = null,
     preferences: List<Preference>,
 ) = Preference(
     tag = "PreferenceScreen",
     key = sorting.appendTo(key),
     titleKey = titleKey,
     summaryKey = summaryKey,
+    extraAttributes = buildMap {
+        icon?.let {
+            put("android:icon", it)
+            put("app:iconSpaceReserved", "true")
+        }
+        layout?.let { put("android:layout", it) }
+    },
     preferences = preferences,
 )
 
