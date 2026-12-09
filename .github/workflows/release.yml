@@ -26,7 +26,8 @@ jobs:
           repository: MorpheApp/morphe-patches
           # Pin to a released host API this add-on compiles against.
           # Building against Morphe Patches `dev` breaks when host methods move.
-          ref: v2.3.0
+          # 2.5.0+: CustomDialog.Builder (create(...)->Pair was removed) and grouped settings.
+          ref: v2.5.0
           path: morphe-patches
 
       # Avoid composite includeBuild of patcher/library (../morphe-*).

@@ -34,7 +34,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: MorpheApp/morphe-patches
-          ref: v2.3.0
+          # 2.5.0+: CustomDialog.Builder and grouped settings (morphe_video_audio_category).
+          ref: v2.5.0
           path: morphe-patches
 
       # Do NOT place patcher/library at ../morphe-patcher relative to yavot.

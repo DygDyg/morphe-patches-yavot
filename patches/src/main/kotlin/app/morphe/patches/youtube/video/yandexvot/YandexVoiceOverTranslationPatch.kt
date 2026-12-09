@@ -84,9 +84,11 @@ private const val VOICE_OVER_TRANSLATION_SCREEN_KEY = "morphe_vot_screen"
 private const val YANDEX_SCREEN_KEY = "${VOICE_OVER_TRANSLATION_SCREEN_KEY}_yandex"
 
 /**
- * Screen the preference is added to if the built-in voice over translation patch is not applied.
+ * Category the preference is added to if the built-in voice over translation patch is not applied.
+ * Morphe 2.5.0+ puts VoT under Playback → Video → Audio (`morphe_video_audio_category`).
+ * The former flat key `morphe_settings_screen_12_video` is remapped by the host via legacyScreenKeys.
  */
-private const val VIDEO_SCREEN_KEY = "morphe_settings_screen_12_video"
+private const val VIDEO_AUDIO_CATEGORY_KEY = "morphe_video_audio_category"
 
 /**
  * No app targets are declared, since the supported versions are whatever
@@ -223,7 +225,7 @@ private val yandexVoiceOverTranslationResourcePatch = resourcePatch {
                 )
             ),
             afterKey = VOICE_OVER_TRANSLATION_SCREEN_KEY,
-            screenKey = VIDEO_SCREEN_KEY,
+            screenKey = VIDEO_AUDIO_CATEGORY_KEY,
         )
     }
 }

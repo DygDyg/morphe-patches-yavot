@@ -87,12 +87,11 @@ private val REQUIRED_HOST_METHODS = mapOf(
         "createSlideDialog(Landroid/content/Context;Landroid/view/View;I)" +
                 $$"Lapp/morphe/extension/shared/ui/SheetBottomDialog$SlideDialog;",
     ),
-    "Lapp/morphe/extension/shared/ui/CustomDialog;" to setOf(
-        "create(Landroid/content/Context;Ljava/lang/CharSequence;Ljava/lang/CharSequence;" +
-                "Landroid/widget/EditText;Ljava/lang/CharSequence;Ljava/lang/Runnable;" +
-                "Ljava/lang/Runnable;Ljava/lang/CharSequence;Ljava/lang/Runnable;Z)" +
-                "Landroid/util/Pair;",
-    ),
+    // Morphe 2.5.0+ replaced CustomDialog.create(...)->Pair with CustomDialog.Builder.
+    // Class presence only: Builder methods are instance methods, and
+    // checkHostCompatibility requires every declared method to be static.
+    "Lapp/morphe/extension/shared/ui/CustomDialog;" to emptySet<String>(),
+    "Lapp/morphe/extension/shared/ui/CustomDialog\$Builder;" to emptySet<String>(),
     // Morphe Patches 2.3.0+ only: switches must save through their Setting, not raw preferences.
     // Class presence only: the methods of this class are instance methods, and
     // checkHostCompatibility requires every declared method to be static.
