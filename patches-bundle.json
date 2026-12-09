@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-11-26T12:24:31",
-  "description": "## [1.1.6](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.5...v1.1.6) (2026-11-26)\n\n### 🐛 Bug Fixes\n\n* Register Yandex VoT add-on on Morphe 2.4.0 ([8186ce1](https://github.com/DygDyg/morphe-patches-yavot/commit/8186ce15bad6680e9b3098930df30ce4098dce3e))",
-  "download_url": "https://github.com/DygDyg/morphe-patches-yavot/releases/download/v1.1.6/patches-1.1.6.mpp",
+  "created_at": "2026-12-09T08:20:50",
+  "description": "## [1.1.7](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.6...v1.1.7) (2026-12-09)\n\n### 🐛 Bug Fixes\n\n* Adapt Yandex VoT add-on for Morphe 2.5+ settings and dialogs ([7f2a3bc](https://github.com/DygDyg/morphe-patches-yavot/commit/7f2a3bcc6d0ef67aa8480aec4d9b358c0ca9c366))",
+  "download_url": "https://github.com/DygDyg/morphe-patches-yavot/releases/download/v1.1.7/patches-1.1.7.mpp",
   "signature_download_url": "",
-  "version": "1.1.6"
+  "version": "1.1.7"
 }

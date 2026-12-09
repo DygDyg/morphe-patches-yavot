@@ -1,3 +1,9 @@
+## [1.1.7](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.6...v1.1.7) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* Adapt Yandex VoT add-on for Morphe 2.5+ settings and dialogs ([7f2a3bc](https://github.com/DygDyg/morphe-patches-yavot/commit/7f2a3bcc6d0ef67aa8480aec4d9b358c0ca9c366))
+
 ## [1.1.6](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.5...v1.1.6) (2026-11-26)
 
 ### 🐛 Bug Fixes
