@@ -1,3 +1,9 @@
+## [1.1.9](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.8...v1.1.9) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* Match Integrations row style with Yandex Translate icon ([b549c4b](https://github.com/DygDyg/morphe-patches-yavot/commit/b549c4bbbd186bc3aec4e06a022ba37b3a06ecf0))
+
 ## [1.1.8](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.7...v1.1.8) (2026-12-09)
 
 ### 🐛 Bug Fixes
