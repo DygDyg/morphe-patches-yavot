@@ -67,8 +67,9 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.youtube.addon.AddOnApi;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.youtube.addon.AddOnApi;
 import app.morphe.extension.youtube.patches.yandexvot.YandexVoiceOverTranslationPatch;
 import app.morphe.extension.youtube.patches.yandexvot.YandexVoiceOverTranslationBottomSheet;
 import app.morphe.extension.youtube.patches.yandexvot.YandexVotAddOn;
@@ -98,11 +99,10 @@ public final class YandexVotButton {
             if (RESTORE_OLD_PLAYER_BUTTONS || !YandexVotSettings.YANDEX_VOT_ENABLED.get()) return;
             YandexVoiceOverTranslationPatch.addOnTranslationStateChangeCallback(STATE_REFRESH_CALLBACK);
 
-            // The add-on listener runs before the remaining overlay hooks of the base bundle,
-            // so posting the button keeps it behind the buttons Morphe itself adds and gives
-            // this one the outermost custom slot. PlayerOverlayButton still owns the spacing,
-            // geometry and visibility, which is why no layout params are set here: copying them
-            // would break as soon as YouTube recreates its controls.
+            // Add-on overlay listeners run before Morphe finishes wiring the fullscreen anchor.
+            // Post so PlayerOverlayButton.addButton can resolve the parent; without post the
+            // call returns null. Posting also puts this button in the outermost (leftmost)
+            // slot after Ghost mode / mute in Morphe 2.4.0 — clampOnScreen keeps it visible.
             controlsView.post(() -> addOverlayButton(controlsView));
         } catch (Exception ex) {
             Logger.printException(() -> "YandexVotButton initializeButton failure", ex);
@@ -111,10 +111,16 @@ public final class YandexVotButton {
 
     private static void addOverlayButton(View controlsView) {
         try {
+            // Prefer styled name when the variant exists; fall back to bundled bold icon.
+            String drawableName = PlayerIcons.name("morphe_yt_yandex_vot");
+            if (!PlayerIcons.exists(drawableName)) {
+                drawableName = "morphe_yt_yandex_vot_bold";
+            }
+
             YandexCountdownButton button = PlayerOverlayButton.addButton(
                     controlsView,
                     new YandexCountdownButton(controlsView.getContext()),
-                    "morphe_yt_yandex_vot_bold",
+                    drawableName,
                     view -> {
                         YandexVoiceOverTranslationPatch.toggleTranslation();
                         refreshActivatedState();
@@ -125,11 +131,34 @@ public final class YandexVotButton {
                     });
             overlayButtonRef = button != null ? new WeakReference<>(button) : null;
             if (button != null) {
+                button.setContentDescription(
+                        ResourceUtils.getString("morphe_yandex_vot_screen_title"));
+                PlayerOverlayButton.setToggleAccessibilityDelegate(
+                        button,
+                        YandexVoiceOverTranslationPatch::isTranslationActive);
+                // Run after PlayerOverlayButtonController's pre-draw so we can clamp X.
+                button.getViewTreeObserver().addOnPreDrawListener(() -> {
+                    clampOverlayButtonOnScreen(button);
+                    return true;
+                });
                 button.post(STATE_REFRESH_CALLBACK);
             }
             refreshActivatedState();
         } catch (Exception ex) {
             Logger.printException(() -> "YandexVotButton addOverlayButton failure", ex);
+        }
+    }
+
+    /**
+     * Morphe packs overlay buttons leftward from fullscreen/mute. With many buttons (2.4.0+)
+     * the outermost add-on slot can get a negative X and disappear off the left edge —
+     * especially on tablets. Keep the button inside its parent.
+     */
+    private static void clampOverlayButtonOnScreen(View button) {
+        if (button.getParent() == null) return;
+        float x = button.getX();
+        if (x < 0f) {
+            button.setX(0f);
         }
     }
 

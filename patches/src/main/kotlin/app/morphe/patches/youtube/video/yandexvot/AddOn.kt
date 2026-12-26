@@ -62,12 +62,21 @@ private val REQUIRED_HOST_METHODS = mapOf(
         "addButton(Landroid/view/View;Landroid/widget/ImageView;Ljava/lang/String;" +
                 $$"Landroid/view/View$OnClickListener;Landroid/view/View$OnLongClickListener;)" +
                 "Landroid/widget/ImageView;",
+        "setToggleAccessibilityDelegate(Landroid/view/View;Ljava/util/function/BooleanSupplier;)V",
+    ),
+    "Lapp/morphe/extension/youtube/videoplayer/PlayerIcons;" to setOf(
+        "name(Ljava/lang/String;)Ljava/lang/String;",
+        "exists(Ljava/lang/String;)Z",
     ),
     "Lapp/morphe/extension/youtube/videoplayer/LegacyPlayerControlButton;" to setOf(
         "getDialogBackgroundColor()I",
     ),
-    "Lapp/morphe/extension/youtube/patches/playback/speed/CustomPlaybackSpeedPatch;" to setOf(
-        "getAdjustedBackgroundColor(Z)I",
+    // Morphe 2.4.0 removed CustomPlaybackSpeedPatch.getAdjustedBackgroundColor(Z)I.
+    // Requiring it made checkHostCompatibility fail the finalize block, so the add-on
+    // registration call was never injected. The color is now derived locally from
+    // LegacyPlayerControlButton.getDialogBackgroundColor and Utils.adjustColorBrightness.
+    "Lapp/morphe/extension/shared/Utils;" to setOf(
+        "adjustColorBrightness(IFF)I",
     ),
     "Lapp/morphe/extension/shared/theme/ThemeUtils;" to setOf(
         "getAppForegroundColor()I",
@@ -78,12 +87,16 @@ private val REQUIRED_HOST_METHODS = mapOf(
         "createSlideDialog(Landroid/content/Context;Landroid/view/View;I)" +
                 $$"Lapp/morphe/extension/shared/ui/SheetBottomDialog$SlideDialog;",
     ),
-    "Lapp/morphe/extension/shared/ui/CustomDialog;" to setOf(
-        "create(Landroid/content/Context;Ljava/lang/CharSequence;Ljava/lang/CharSequence;" +
-                "Landroid/widget/EditText;Ljava/lang/CharSequence;Ljava/lang/Runnable;" +
-                "Ljava/lang/Runnable;Ljava/lang/CharSequence;Ljava/lang/Runnable;Z)" +
-                "Landroid/util/Pair;",
-    ),
+    // Morphe 2.5.0+ replaced CustomDialog.create(...)->Pair with CustomDialog.Builder.
+    // Class presence only: Builder methods are instance methods, and
+    // checkHostCompatibility requires every declared method to be static.
+    "Lapp/morphe/extension/shared/ui/CustomDialog;" to emptySet<String>(),
+    "Lapp/morphe/extension/shared/ui/CustomDialog\$Builder;" to emptySet<String>(),
+    // Morphe Patches 2.3.0+ only: switches must save through their Setting, not raw preferences.
+    // Class presence only: the methods of this class are instance methods, and
+    // checkHostCompatibility requires every declared method to be static.
+    "Lapp/morphe/extension/shared/settings/preference/BooleanSettingPreference;" to
+            emptySet<String>(),
 )
 
 /**
@@ -286,12 +299,27 @@ internal fun preferenceScreen(
     titleKey: String = "${key}_title",
     summaryKey: String? = null,
     sorting: Sorting = Sorting.BY_TITLE,
+    /**
+     * Root Integrations-style entries need the same layout/icon as built-in screens,
+     * otherwise the title uses the default preference typeface and sits without a leading icon.
+     * Add-on prefs are merged into every preference file variant with the same nodes, so only
+     * one icon can be declared (Morphe itself swaps icon/iconBold per file at build time).
+     */
+    icon: String? = null,
+    layout: String? = null,
     preferences: List<Preference>,
 ) = Preference(
     tag = "PreferenceScreen",
     key = sorting.appendTo(key),
     titleKey = titleKey,
     summaryKey = summaryKey,
+    extraAttributes = buildMap {
+        icon?.let {
+            put("android:icon", it)
+            put("app:iconSpaceReserved", "true")
+        }
+        layout?.let { put("android:layout", it) }
+    },
     preferences = preferences,
 )
 
@@ -311,7 +339,9 @@ internal fun switchPreference(
     titleKey: String = "${key}_title",
     summary: Boolean = false,
 ) = Preference(
-    tag = "SwitchPreference",
+    // BooleanSettingPreference (Morphe Patches 2.3.0+) saves through the Setting instead of
+    // raw SharedPreferences, so dependent settings see the change immediately.
+    tag = "app.morphe.extension.youtube.settings.preference.YandexVotSwitchPreference",
     key = key,
     titleKey = titleKey,
     summaryKey = if (summary) "${key}_summary" else null,

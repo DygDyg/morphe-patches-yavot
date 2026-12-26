@@ -1,3 +1,68 @@
+## [1.1.9](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.8...v1.1.9) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* Match Integrations row style with Yandex Translate icon ([b549c4b](https://github.com/DygDyg/morphe-patches-yavot/commit/b549c4bbbd186bc3aec4e06a022ba37b3a06ecf0))
+
+## [1.1.8](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.7...v1.1.8) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* Move Yandex VoT settings to Morphe Integrations root ([5ff7873](https://github.com/DygDyg/morphe-patches-yavot/commit/5ff7873f766447646ca6253573d87dcf65e3fc0e))
+
+## [1.1.7](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.6...v1.1.7) (2026-12-09)
+
+### 🐛 Bug Fixes
+
+* Adapt Yandex VoT add-on for Morphe 2.5+ settings and dialogs ([7f2a3bc](https://github.com/DygDyg/morphe-patches-yavot/commit/7f2a3bcc6d0ef67aa8480aec4d9b358c0ca9c366))
+
+## [1.1.6](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.5...v1.1.6) (2026-11-26)
+
+### 🐛 Bug Fixes
+
+* Register Yandex VoT add-on on Morphe 2.4.0 ([8186ce1](https://github.com/DygDyg/morphe-patches-yavot/commit/8186ce15bad6680e9b3098930df30ce4098dce3e))
+
+## [1.1.6](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.5...v1.1.6) (2026-11-26)
+
+### 🐛 Bug Fixes
+
+* Register the Yandex VoT add-on on Morphe 2.4.0. The host removed `CustomPlaybackSpeedPatch.getAdjustedBackgroundColor`, which failed the patch's finalize block, so the player button was never registered.
+
+## [1.1.5](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.4...v1.1.5) (2026-11-26)
+
+### 🐛 Bug Fixes
+
+* Keep Yandex VoT button on-screen and enable it by default ([a184d24](https://github.com/DygDyg/morphe-patches-yavot/commit/a184d24cb86cc29465d808f505e33252133b3a00))
+
+## [1.1.4](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.3...v1.1.4) (2026-11-26)
+
+### 🐛 Bug Fixes
+
+* Keep Yandex VoT player button on-screen with Morphe 2.4.0 ([5a2e5a7](https://github.com/DygDyg/morphe-patches-yavot/commit/5a2e5a78e22da8ad47ef2ac9ca5dde91659c24d8))
+
+## [1.1.3](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.2...v1.1.3) (2026-11-20)
+
+### 🐛 Bug Fixes
+
+* Align patches plugin and deps with Morphe 2.3.0 for classes.dex ([df9d636](https://github.com/DygDyg/morphe-patches-yavot/commit/df9d636a82f5f42eb53a5c27c9cf74368317ad04))
+* Build mpp without composite patcher to emit classes.dex ([f387382](https://github.com/DygDyg/morphe-patches-yavot/commit/f3873829c6f564654d4ca340d91ea3ff341e15f5))
+* Emit classes.dex so Manager lists Yandex VoT patches ([7f7289b](https://github.com/DygDyg/morphe-patches-yavot/commit/7f7289b9f59654405782e786d2f7c2b0307ed6cb))
+
+## [1.1.2](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.1...v1.1.2) (2026-11-20)
+
+### 🐛 Bug Fixes
+
+* Publish the real patches mpp, not javadoc ([cff9141](https://github.com/DygDyg/morphe-patches-yavot/commit/cff9141abdc8bf219c24ded83d9487621ef1f1f0))
+
+## [1.1.1](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.0...v1.1.1) (2026-11-20)
+
+### 🐛 Bug Fixes
+
+* Align release build pins and getReference import ([b9b5606](https://github.com/DygDyg/morphe-patches-yavot/commit/b9b560605ea7cca68e354d9cd9548d49a13085a2))
+* Build releases against Morphe Patches v2.3.0 ([d540793](https://github.com/DygDyg/morphe-patches-yavot/commit/d540793ad981acac8e2199939756646eb51f5b07))
+* Save Yandex VoT switches through their settings ([df93956](https://github.com/DygDyg/morphe-patches-yavot/commit/df93956bcbd188a2c9cd2ab136358815acc41c82))
+* Use Consumer for PlayerType observer on Morphe 2.3.0 ([87b5047](https://github.com/DygDyg/morphe-patches-yavot/commit/87b5047f0ac5741cabcf2be925fea5808bdac220))
+
 ## [1.1.0](https://github.com/MarcaDian/morphe-patches-yavot/compare/v1.0.4...v1.1.0) (2026-08-22)
 
 ### 🐛 Bug Fixes

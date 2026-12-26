@@ -51,9 +51,9 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.util.getReference
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
-import app.morphe.util.getReference
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -72,21 +72,21 @@ private const val EXTENSION_ORIGINAL_VOLUME_CLASS =
     "Lapp/morphe/extension/youtube/patches/yandexvot/YandexVotOriginalVolumePatch;"
 
 /**
- * Key of the built-in voice over translation preference of Morphe Patches.
- * This add-on is shown right next to it.
+ * Preference screen key of this add-on on the Morphe root Integrations group.
  */
-private const val VOICE_OVER_TRANSLATION_SCREEN_KEY = "morphe_vot_screen"
+private const val YANDEX_SCREEN_KEY = "morphe_yandex_vot_screen"
 
 /**
- * Key of the preference of this add-on. Morphe settings screens sort their preferences by key,
- * so the key has to sort right after the built-in one to stay next to it.
+ * Place the add-on after the last built-in Integrations screen when it is present.
  */
-private const val YANDEX_SCREEN_KEY = "${VOICE_OVER_TRANSLATION_SCREEN_KEY}_yandex"
+private const val INTEGRATIONS_AFTER_KEY = "morphe_return_youtube_dislike_screen"
 
 /**
- * Screen the preference is added to if the built-in voice over translation patch is not applied.
+ * Fallback: Integrations group on the Morphe root (SponsorBlock / DeArrow / RYD).
+ * Morphe 2.5.0+ groups third-party style features here, which is easier to find than
+ * Playback → Video → Audio where the built-in TTS VoT lives.
  */
-private const val VIDEO_SCREEN_KEY = "morphe_settings_screen_12_video"
+private const val INTEGRATIONS_GROUP_KEY = "morphe_settings_group_integrations"
 
 /**
  * No app targets are declared, since the supported versions are whatever
@@ -173,6 +173,12 @@ private val yandexVoiceOverTranslationResourcePatch = resourcePatch {
             ResourceGroup(resourceDirectoryName = "drawable",
                 "morphe_yt_yandex_vot.xml", "morphe_yt_yandex_vot_bold.xml"))
 
+        // Root Integrations entry: same layout/icon treatment as SponsorBlock / DeArrow / RYD.
+        copyResources("settingsicons",
+            ResourceGroup(resourceDirectoryName = "drawable",
+                "morphe_settings_screen_yandex_vot.xml",
+                "morphe_settings_screen_yandex_vot_bold.xml"))
+
         addBundledResources()
 
         addAddOnPreferences(
@@ -180,6 +186,8 @@ private val yandexVoiceOverTranslationResourcePatch = resourcePatch {
                 key = YANDEX_SCREEN_KEY,
                 titleKey = "morphe_yandex_vot_screen_title",
                 sorting = Sorting.UNSORTED,
+                icon = "@drawable/morphe_settings_screen_yandex_vot",
+                layout = "@layout/preference_with_icon",
                 preferences = listOf(
                     noTitlePreferenceCategory(
                         key = "morphe_yandex_vot_general_category",
@@ -222,8 +230,8 @@ private val yandexVoiceOverTranslationResourcePatch = resourcePatch {
                     )
                 )
             ),
-            afterKey = VOICE_OVER_TRANSLATION_SCREEN_KEY,
-            screenKey = VIDEO_SCREEN_KEY,
+            afterKey = INTEGRATIONS_AFTER_KEY,
+            screenKey = INTEGRATIONS_GROUP_KEY,
         )
     }
 }

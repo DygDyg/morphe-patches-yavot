@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Stylized Yandex Translate mark for Morphe settings (Latin A + Cyrillic Ya with swap arrows).
+    Matches other morphe_settings_screen_* icons: 24dp, textColorPrimary fill.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Latin A -->
+    <path
+        android:fillColor="?android:attr/textColorPrimary"
+        android:pathData="M2.2,18 L5.35,8.4 L7.05,8.4 L10.2,18 L8.55,18 L7.85,15.75 L4.55,15.75 L3.85,18 Z M5.05,14.35 L7.35,14.35 L6.2,10.7 Z" />
+
+    <!-- Cyrillic Ya -->
+    <path
+        android:fillColor="?android:attr/textColorPrimary"
+        android:pathData="M13.85,8.4 h3.35 c1.85,0 3.05,1.05 3.05,2.65 0,1.2 -0.7,2.1 -1.85,2.45 L21.8,18 h-1.85 l-3.2,-4.2 h-1.1 V18 h-1.8 Z M15.65,10.05 V12.55 h1.55 c0.85,0 1.35,-0.4 1.35,-1.25 0,-0.85 -0.5,-1.25 -1.35,-1.25 Z" />
+
+    <!-- Top swap arrow (left to right) -->
+    <path
+        android:fillColor="?android:attr/textColorPrimary"
+        android:pathData="M9.2,4.1 h4.9 l-0.05,-1.35 2.2,2.05 -2.2,2.05 0.05,-1.35 H9.2 Z" />
+
+    <!-- Bottom swap arrow (right to left) -->
+    <path
+        android:fillColor="?android:attr/textColorPrimary"
+        android:pathData="M14.8,20.9 H9.9 l0.05,1.35 -2.2,-2.05 2.2,-2.05 -0.05,1.35 H14.8 Z" />
+</vector>
