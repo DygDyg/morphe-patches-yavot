@@ -20,8 +20,8 @@ pluginManagement {
 }
 
 plugins {
-    // Match Morphe Patches v2.3.0: patcherProvided scope + D8 classes.dex for Manager.
-    id("app.morphe.patches") version "2.1.1"
+    // Match Morphe Patches v2.8.0: software.morphe.patches + D8 classes.dex for Manager.
+    id("software.morphe.patches") version "2.3.1"
 }
 
 settings {
@@ -38,7 +38,7 @@ include(":patches:stub")
 
 // Include morphe-patcher as composite builds if they exist locally
 mapOf(
-    "morphe-patcher" to "app.morphe:morphe-patcher",
+    "morphe-patcher" to "io.github.morpheapp:morphe-patcher",
 ).forEach { (libraryPath, libraryName) ->
     val libDir = file("../$libraryPath")
     if (libDir.exists()) {
@@ -56,8 +56,8 @@ file("../morphe-patches-library").let { libDir ->
     if (libDir.exists()) {
         includeBuild(libDir) {
             dependencySubstitution {
-                substitute(module("app.morphe:morphe-patches-library")).using(project(":patch-library"))
-                substitute(module("app.morphe:morphe-extensions-library")).using(project(":extension-library"))
+                substitute(module("io.github.morpheapp:morphe-patches-library")).using(project(":patch-library"))
+                substitute(module("io.github.morpheapp:morphe-extensions-library")).using(project(":extension-library"))
             }
         }
     }

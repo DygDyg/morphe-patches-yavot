@@ -43,23 +43,24 @@ private const val ADD_ON_MANAGER_REGISTER_METHOD_NAME = "registerAddOns"
 private val REQUIRED_HOST_METHODS = mapOf(
     "Lapp/morphe/extension/youtube/addon/AddOnApi;" to setOf(
         "addPlayerOverlayButtonsListener(Ljava/util/function/Consumer;)V",
-        "addLegacyPlayerControlsListener(Ljava/util/function/Consumer;)V",
         "addNewVideoStartedListener(Ljava/lang/Runnable;)V",
         "addVideoIdListener(Ljava/util/function/Consumer;)V",
         "addVideoTimeListener(Ljava/util/function/LongConsumer;)V",
         "addVideoStateListener(Ljava/util/function/Consumer;)V",
-        "createLegacyButton(Ljava/lang/String;Landroid/view/View;Ljava/lang/String;" +
-                "Lapp/morphe/extension/shared/settings/BooleanSetting;" +
-                $$"Landroid/view/View$OnClickListener;Landroid/view/View$OnLongClickListener;)" +
-                "Lapp/morphe/extension/youtube/videoplayer/LegacyPlayerControlButton;",
     ),
     "Lapp/morphe/extension/youtube/patches/voiceovertranslation/VoiceOverTranslationPatch;" to setOf(
         "addOnTranslationStateChangeCallback(Ljava/lang/Runnable;)V",
         "isSessionEnabled()Z",
         "deactivateTranslation()V",
     ),
+    // Morphe 2.6.0 added a PlayerButton layout id as the second argument of addButton.
+    // Add-ons pass null. The old 5-argument overload was removed, so a bundle built
+    // against it never registers the player button.
     "Lapp/morphe/extension/youtube/videoplayer/PlayerOverlayButton;" to setOf(
-        "addButton(Landroid/view/View;Landroid/widget/ImageView;Ljava/lang/String;" +
+        "addButton(Landroid/view/View;" +
+                "Lapp/morphe/extension/youtube/videoplayer/PlayerButton;" +
+                "Landroid/widget/ImageView;Ljava/lang/String;" +
+                "Ljava/util/function/BooleanSupplier;" +
                 $$"Landroid/view/View$OnClickListener;Landroid/view/View$OnLongClickListener;)" +
                 "Landroid/widget/ImageView;",
         "setToggleAccessibilityDelegate(Landroid/view/View;Ljava/util/function/BooleanSupplier;)V",
@@ -68,24 +69,25 @@ private val REQUIRED_HOST_METHODS = mapOf(
         "name(Ljava/lang/String;)Ljava/lang/String;",
         "exists(Ljava/lang/String;)Z",
     ),
-    "Lapp/morphe/extension/youtube/videoplayer/LegacyPlayerControlButton;" to setOf(
-        "getDialogBackgroundColor()I",
-    ),
-    // Morphe 2.4.0 removed CustomPlaybackSpeedPatch.getAdjustedBackgroundColor(Z)I.
-    // Requiring it made checkHostCompatibility fail the finalize block, so the add-on
-    // registration call was never injected. The color is now derived locally from
-    // LegacyPlayerControlButton.getDialogBackgroundColor and Utils.adjustColorBrightness.
+    "Lapp/morphe/extension/youtube/videoplayer/PlayerButton;" to emptySet<String>(),
     "Lapp/morphe/extension/shared/Utils;" to setOf(
         "adjustColorBrightness(IFF)I",
     ),
     "Lapp/morphe/extension/shared/theme/ThemeUtils;" to setOf(
         "getAppForegroundColor()I",
+        "getDialogBackgroundColor()I",
     ),
     "Lapp/morphe/extension/shared/ui/SheetBottomDialog;" to setOf(
-        "createMainLayout(Landroid/content/Context;Ljava/lang/Integer;)" +
-                $$"Lapp/morphe/extension/shared/ui/SheetBottomDialog$DraggableLinearLayout;",
-        "createSlideDialog(Landroid/content/Context;Landroid/view/View;I)" +
+        "createMainLayout(Landroid/content/Context;Ljava/lang/CharSequence;)" +
+                "Landroid/widget/LinearLayout;",
+        "createSlideDialog(Landroid/content/Context;Landroid/view/View;)" +
                 $$"Lapp/morphe/extension/shared/ui/SheetBottomDialog$SlideDialog;",
+        "addScrollableContent(Landroid/widget/LinearLayout;Landroid/view/View;)" +
+                "Landroid/widget/ScrollView;",
+    ),
+    "Lapp/morphe/extension/youtube/shared/PipDismissHelper;" to setOf(
+        "dismissOnPip(" +
+                $$"Lapp/morphe/extension/shared/ui/SheetBottomDialog$SlideDialog;Ljava/lang/Runnable;)V",
     ),
     // Morphe 2.5.0+ replaced CustomDialog.create(...)->Pair with CustomDialog.Builder.
     // Class presence only: Builder methods are instance methods, and

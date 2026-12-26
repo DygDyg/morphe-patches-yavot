@@ -14,8 +14,6 @@
 package app.morphe.extension.youtube.patches.yandexvot;
 
 import static app.morphe.extension.shared.StringRef.str;
-import static app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton.fadeInDuration;
-import static app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton.getDialogBackgroundColor;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -28,7 +26,6 @@ import android.graphics.drawable.shapes.RoundRectShape;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -44,8 +41,7 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.settings.YandexVotSettings;
-import app.morphe.extension.youtube.shared.PlayerType;
-import java.util.function.Consumer;
+import app.morphe.extension.youtube.shared.PipDismissHelper;
 
 @SuppressWarnings("unused")
 public class YandexVoiceOverTranslationBottomSheet {
@@ -69,36 +65,15 @@ public class YandexVoiceOverTranslationBottomSheet {
                 existing.dismiss();
             }
 
-            final int bgColor = getDialogBackgroundColor();
             final int fgColor = ThemeUtils.getAppForegroundColor();
 
-            // Create main layout.
-            SheetBottomDialog.DraggableLinearLayout mainLayout =
-                    SheetBottomDialog.createMainLayout(context, bgColor);
-
-            // --- Title ---
-            TextView titleText = new TextView(context);
-            titleText.setText(str("morphe_yandex_vot_screen_title"));
-            titleText.setTextColor(fgColor);
-            titleText.setTextSize(16);
-            titleText.setTypeface(Typeface.DEFAULT_BOLD);
-            titleText.setGravity(Gravity.CENTER);
-            LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            titleParams.setMargins(0, Dim.dp20, 0, Dim.dp12);
-            titleText.setLayoutParams(titleParams);
-            mainLayout.addView(titleText);
-
-            // Keep the title and drag handle visible while allowing all controls to remain
-            // reachable on short landscape screens. This mirrors the official VoT sheet.
-            ScrollView scroll = new ScrollView(context);
-            scroll.setFillViewport(true);
-            scroll.setClipToPadding(false);
+            // Morphe 2.6+ sheets take a title and own the drag handle / padding.
+            LinearLayout mainLayout = SheetBottomDialog.createMainLayout(
+                    context, str("morphe_yandex_vot_screen_title"));
 
             LinearLayout contentLayout = new LinearLayout(context);
             contentLayout.setOrientation(LinearLayout.VERTICAL);
             contentLayout.setPadding(0, 0, 0, Dim.dp16);
-            scroll.addView(contentLayout);
 
             // --- Status indicator ---
             TextView statusText = new TextView(context);
@@ -138,28 +113,15 @@ public class YandexVoiceOverTranslationBottomSheet {
                     YandexVotSettings.YANDEX_VOT_AUDIO_PROXY_ENABLED,
                     YandexVoiceOverTranslationPatch::restartTranslationIfActive);
             contentLayout.addView(proxyRow);
-            mainLayout.addView(scroll);
+            // Keep the title and drag handle visible while allowing all controls to remain
+            // reachable on short landscape screens. This mirrors the official VoT sheet.
+            SheetBottomDialog.addScrollableContent(mainLayout, contentLayout);
 
-            // Create dialog.
             SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                    context, mainLayout, fadeInDuration);
+                    context, mainLayout);
             currentDialog = new WeakReference<>(dialog);
 
-            // Dismiss when entering PiP mode.
-            Consumer<PlayerType> playerTypeObserver = new Consumer<>() {
-                @Override
-                public void accept(PlayerType type) {
-                    SheetBottomDialog.SlideDialog current = currentDialog.get();
-                    if (current == null || !current.isShowing()) {
-                        PlayerType.getOnChange().removeObserver(this);
-                    } else if (type == PlayerType.WATCH_WHILE_PICTURE_IN_PICTURE) {
-                        current.dismiss();
-                    }
-                }
-            };
-            PlayerType.getOnChange().addObserver(playerTypeObserver);
-            dialog.setOnDismissListener(d -> {
-                PlayerType.getOnChange().removeObserver(playerTypeObserver);
+            PipDismissHelper.dismissOnPip(dialog, () -> {
                 TextView current = currentStatusText != null ? currentStatusText.get() : null;
                 if (current != null) current.removeCallbacks(STATUS_COUNTDOWN_TICK);
                 currentStatusText = null;
@@ -319,16 +281,14 @@ public class YandexVoiceOverTranslationBottomSheet {
     }
 
     /**
-     * Background color adjusted to the current theme for visual contrast, matching what
-     * {@code CustomPlaybackSpeedPatch} does in Morphe 2.4.0: lightened for dark themes,
-     * darkened by 5% for light themes.
+     * Background color adjusted to the current theme for visual contrast: lightened for
+     * dark themes, darkened by 5% for light themes.
      *
-     * <p>Morphe 2.4.0 removed {@code CustomPlaybackSpeedPatch.getAdjustedBackgroundColor}.
-     * Calling it made {@code checkHostCompatibility} fail the patch's finalize block, so the
-     * add-on was never registered and the player button never appeared.
+     * <p>Morphe 2.6.0 removed {@code LegacyPlayerControlButton}. The sheet now uses
+     * {@link ThemeUtils#getDialogBackgroundColor()}.
      */
     private static int adjustedBackgroundColor(boolean pressed) {
-        int base = getDialogBackgroundColor();
+        int base = ThemeUtils.getDialogBackgroundColor();
         if (pressed) {
             return Utils.adjustColorBrightness(base, 0.95f, 1.115f);
         }

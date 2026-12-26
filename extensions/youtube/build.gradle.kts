@@ -1,7 +1,10 @@
 import com.android.build.api.dsl.ApplicationExtension
 
 // Compile against base morphe-patches' extension classes; nothing here is shipped.
-// Precompile base before yavot: `:extensions:youtube:compileReleaseKotlin :compileReleaseJavaWithJavac`.
+// Precompile base before yavot:
+// `:extensions:shared:library:bundleLibCompileToJarRelease`
+// `:extensions:shared-youtube:library:bundleLibCompileToJarRelease`
+// `:extensions:youtube:compileReleaseJavaWithJavac`.
 val baseExtDir = rootProject.file("../morphe-patches/extensions")
 val baseClassesStaging = layout.buildDirectory.dir("base-classes-staging")
 
@@ -18,7 +21,9 @@ val stageBaseClasses = tasks.register<Sync>("stageBaseClasses") {
     libJars.forEach { from(zipTree(it)) }
     listOf(
         "youtube/build/intermediates/javac/release/compileReleaseJavaWithJavac/classes",
-        "youtube/build/intermediates/built_in_kotlinc/release/compileReleaseKotlin/classes"
+        "youtube/build/intermediates/built_in_kotlinc/release/compileReleaseKotlin/classes",
+        "shared/library/build/intermediates/javac/release/compileReleaseJavaWithJavac/classes",
+        "shared-youtube/library/build/intermediates/javac/release/compileReleaseJavaWithJavac/classes"
     ).forEach { from("$baseExtDir/$it") }
     into(baseClassesStaging)
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE

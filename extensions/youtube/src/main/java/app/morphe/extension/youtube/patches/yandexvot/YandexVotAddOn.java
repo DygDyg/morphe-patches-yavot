@@ -14,11 +14,6 @@ import app.morphe.extension.youtube.videoplayer.YandexVotButton;
 @SuppressWarnings("unused")
 public final class YandexVotAddOn {
 
-    /**
-     * Identifier used to claim a legacy player button slot.
-     */
-    public static final String ADD_ON_ID = "yandex_vot";
-
     /** Guards against a second registration adding every listener twice. */
     private static final AtomicBoolean registered = new AtomicBoolean();
 
@@ -39,7 +34,6 @@ public final class YandexVotAddOn {
         YandexVotCoordinator.register();
 
         AddOnApi.addPlayerOverlayButtonsListener(YandexVotButton::initializeButton);
-        AddOnApi.addLegacyPlayerControlsListener(YandexVotButton::initializeLegacyButton);
         AddOnApi.addNewVideoStartedListener(YandexVoiceOverTranslationPatch::onNewVideoStarted);
         AddOnApi.addVideoIdListener(YandexVoiceOverTranslationPatch::onVideoIdChanged);
         AddOnApi.addVideoTimeListener(YandexVoiceOverTranslationPatch::setVideoTime);
