@@ -26,16 +26,6 @@ import app.morphe.extension.youtube.settings.YandexVotSettings;
 @SuppressWarnings("deprecation")
 public class YandexVotSwitchPreference extends BooleanSettingPreference {
 
-    public YandexVotSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
-        super(context, attrs, defStyleAttr, defStyleRes);
-        loadSettingsClass();
-    }
-
-    public YandexVotSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        loadSettingsClass();
-    }
-
     public YandexVotSwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         loadSettingsClass();

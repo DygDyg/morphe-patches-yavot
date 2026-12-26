@@ -41,10 +41,10 @@ any patch of morphe-patches. Everything goes through the patched app instead, us
 
 - The patch adds a call to `YandexVotAddOn.register()` to `AddOnManager.registerAddOns()` of the
   base extension, in a finalize block.
-- `register()` subscribes to `AddOnApi`: player overlay buttons, legacy player controls, new video,
+- `register()` subscribes to `AddOnApi`: player overlay buttons, new video,
   video id and video time.
-- The player button uses `PlayerOverlayButton.addButton()`, and in the old player layout one of the
-  legacy button slots the base bundle reserves for add-ons.
+- The player button uses `PlayerOverlayButton.addButton()` with a `null` layout id.
+  Morphe 2.6+ calls the overlay listener for both the old and the new player styles.
 - Preferences are declared in `morphe_addon_prefs.xml` with
   `after="morphe_return_youtube_dislike_screen"` and fallback
   `key="morphe_settings_group_integrations"`, so the settings patch places them in the
@@ -72,7 +72,7 @@ extension code compiles against the compiled extension classes of morphe-patches
 `compileOnly`, since all extensions end up in the same patched app. Build the base extension first:
 
 ```
-../morphe-patches/gradlew :extensions:youtube:compileReleaseKotlin :extensions:youtube:compileReleaseJavaWithJavac
+../morphe-patches/gradlew :extensions:shared:library:bundleLibCompileToJarRelease :extensions:shared-youtube:library:bundleLibCompileToJarRelease :extensions:youtube:compileReleaseJavaWithJavac
 ```
 
 ## What is bundled
