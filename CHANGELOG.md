@@ -1,3 +1,9 @@
+## [1.1.10-dev.1](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.9...v1.1.10-dev.1) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* Restore Yandex VoT player button on Morphe 2.6+ ([84577e2](https://github.com/DygDyg/morphe-patches-yavot/commit/84577e2e502c317ff6ea5105633769cc103cf316))
+
 ## [1.1.9](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.8...v1.1.9) (2026-12-09)
 
 ### 🐛 Bug Fixes
