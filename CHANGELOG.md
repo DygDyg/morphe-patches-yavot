@@ -1,4 +1,4 @@
-## [1.1.10-dev.1](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.9...v1.1.10-dev.1) (2026-12-26)
+## [1.1.10](https://github.com/DygDyg/morphe-patches-yavot/compare/v1.1.9...v1.1.10) (2026-12-26)
 
 ### 🐛 Bug Fixes
 
